@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Books</title>
+</head>
+<body>
+
+    <h1>Books</h1>
+
+    <a href="/books/new">Add new book</a>
+
+    <ul>
+        {% for book in books %}
+            <li>
+                <a href="/books/{{ book.id }}">
+                    {{ book.title }}
+                </a>
+            </li>
+        {% else %}
+            <li>No books found</li>
+        {% endfor %}
+    </ul>
+
+    {% if has_previous %}
+        <a href="/books?page={{ page - 1 }}">
+            Previous
+        </a>
+    {% endif %}
+
+    <span>Page {{ page }}</span>
+
+    {% if has_next %}
+        <a href="/books?page={{ page + 1 }}">
+            Next
+        </a>
+    {% endif %}
+
+</body>
+</html>
